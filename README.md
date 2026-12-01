@@ -13,13 +13,13 @@ The rules are one layer. [agent-guards](https://github.com/JorgeCostaMacia/agent
 | Block | What it does |
 | --- | --- |
 | `deny` | The agent never reads a secret file: `.env` files, keys and certificates, `appsettings*.json`, `secrets.json`, `nuget.config`, `.pgpass`, cloud credentials, dumps and backups. The same rules cover reading them from Bash and PowerShell (`cat`, `type`, `Get-Content`, `gc`). The agent never deletes a repository (`gh repo delete`): one click on a prompt is too easy for a loss that has no undo. It never merges a pull request with `--delete-branch` (`-d`): the head of a release pull request is `develop`. |
-| `ask` | The person approves each call that discards work, deletes recursively, changes git configuration outside the repository, pushes, or changes what other people see on GitHub: pull requests, issues, releases, repository settings, secrets, workflows and labels. |
+| `ask` | The person approves each call that discards work, deletes recursively, changes git configuration outside the repository, pushes, or changes what other people see on GitHub: pull requests, issues, releases, repository settings, secrets, workflows and labels. It also asks before a `gh api` call that writes (`-X`, `--method`, `-f`, `-F`, `--input`); a `gh api` read runs without a prompt. |
 | `disableBypassPermissionsMode` | Turns off the mode that skips every prompt. |
 
 ### How the rules behave
 
 - An `ask` rule shows its prompt even in `auto` and `bypassPermissions` mode. In `dontAsk` mode, it blocks the call.
-- A rule matches the command as it is written, also inside `&&` or `;`. It does not match the same command inside `bash -c "…"`, and it cannot express the writes of `gh api` or an upload with `curl`. agent-guards covers those.
+- A rule matches the command as it is written, also inside `&&` or `;`. It does not match the same command inside `bash -c "…"`, and it cannot tell a GraphQL mutation from a query or catch an upload with `curl`. agent-guards covers those.
 
 ## Install
 
