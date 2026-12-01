@@ -2,6 +2,10 @@
 
 What someone who copies these rules has to act on, newest first. Versions that only refined the docs are not listed.
 
+## 1.2.0
+
+`ask` before a `gh api` call that writes (`-X`, `--method`, `-f`, `-F`, `--field`, `--raw-field`, `--input`), for Bash and PowerShell: without it, `gh api` could merge a pull request or delete `develop` with no prompt. A `gh api` read runs as before. `deny` also covers `gh pr merge -d` when `-d` comes first. Copy the new rules into the repositories that copied 1.1.0.
+
 ## 1.1.0
 
 Two more `deny` rules, for Bash and PowerShell: `gh pr merge *--delete-branch*` and `gh pr merge * -d*`. Copy them into the repositories that copied 1.0.0. Merging a release pull request with `--delete-branch` deletes `develop`.
