@@ -1,0 +1,16 @@
+# Release: when a vX.Y.Z tag is pushed after a release, create the matching GitHub Release
+# through the shared github-release, its notes the tag's section of CHANGELOG.md. Nothing is attached: other
+# repositories copy the settings file from the repository itself.
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write # required to create the GitHub Release
+
+jobs:
+  release:
+    uses: JorgeCostaMacia/github-workflows/.github/workflows/github-release.yml@v1

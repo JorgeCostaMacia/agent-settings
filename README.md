@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/JorgeCostaMacia/agent-settings/main/assets/social-preview.png" width="100%" alt="agent-settings" />
+</p>
+
 # agent-settings
 
 The reference permission rules for AI coding agents in a repository: the `.claude/settings.json` that every repository of mine starts from. This repository uses it too.
