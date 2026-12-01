@@ -12,7 +12,7 @@ The rules are one layer. [agent-guards](https://github.com/JorgeCostaMacia/agent
 
 | Block | What it does |
 | --- | --- |
-| `deny` | The agent never reads a secret file: `.env` files, keys and certificates, `appsettings*.json`, `secrets.json`, `nuget.config`, `.pgpass`, cloud credentials, dumps and backups. The same rules cover reading them from Bash and PowerShell (`cat`, `type`, `Get-Content`, `gc`). The agent never deletes a repository (`gh repo delete`): one click on a prompt is too easy for a loss that has no undo. |
+| `deny` | The agent never reads a secret file: `.env` files, keys and certificates, `appsettings*.json`, `secrets.json`, `nuget.config`, `.pgpass`, cloud credentials, dumps and backups. The same rules cover reading them from Bash and PowerShell (`cat`, `type`, `Get-Content`, `gc`). The agent never deletes a repository (`gh repo delete`): one click on a prompt is too easy for a loss that has no undo. It never merges a pull request with `--delete-branch` (`-d`): the head of a release pull request is `develop`. |
 | `ask` | The person approves each call that discards work, deletes recursively, changes git configuration outside the repository, pushes, or changes what other people see on GitHub: pull requests, issues, releases, repository settings, secrets, workflows and labels. |
 | `disableBypassPermissionsMode` | Turns off the mode that skips every prompt. |
 
