@@ -1,5 +1,6 @@
 # Release: when a vX.Y.Z tag is pushed after a release, create the matching GitHub Release
-# through the shared github-release, its notes the tag's section of CHANGELOG.md. Nothing is attached: other
+# through the shared github-release, its notes the tag's section of CHANGELOG.md, or GitHub's generated notes when the
+# version has no section. Nothing is attached: other
 # repositories copy the settings file from the repository itself.
 name: Release
 
