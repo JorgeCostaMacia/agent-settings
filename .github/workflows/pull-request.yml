@@ -1,6 +1,7 @@
-# Pull request: checks that the git-workflow skill of agent-harness asks of every pull request. The title is a Conventional Commit, because a
-# squash turns it into the commit on the base branch. A pull request to main comes only from develop or a hotfix. The settings
-# file is valid JSON.
+# Pull request: the checks of every pull request to develop and main.
+# git-workflow: the shared checks of github-workflows. The title is a Conventional Commit, and a pull request to main
+# comes only from develop or a hotfix.
+# Settings: the settings file is valid JSON. It is this repository's own check.
 name: Pull request
 
 on:
@@ -16,42 +17,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  title:
-    name: Title
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check that the title is a Conventional Commit
-        env:
-          TITLE: ${{ github.event.pull_request.title }}
-        run: |
-          pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9-]+\))?!?: .+'
-          if [[ "$TITLE" =~ $pattern ]]; then
-            echo "Title is a Conventional Commit: $TITLE"
-          else
-            echo "::error::The title must be a Conventional Commit, type(scope): summary. Got: $TITLE"
-            exit 1
-          fi
+  git-workflow:
+    uses: JorgeCostaMacia/github-workflows/.github/workflows/github-pull-request.yml@v1
 
   settings:
     name: Settings
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Check that the settings file is valid JSON
         run: jq empty .claude/settings.json
-
-  source:
-    name: Source branch
-    if: github.event.pull_request.base.ref == 'main'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check that a pull request to main comes from develop or a hotfix
-        env:
-          HEAD: ${{ github.event.pull_request.head.ref }}
-        run: |
-          if [[ "$HEAD" == "develop" || "$HEAD" == hotfix/* ]]; then
-            echo "Source branch is allowed: $HEAD"
-          else
-            echo "::error::A pull request to main comes only from develop or hotfix/*. Got: $HEAD"
-            exit 1
-          fi
