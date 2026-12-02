@@ -1,6 +1,6 @@
 # Changelog
 
-What someone who copies these rules has to act on, newest first. Versions that only refined the docs are not listed.
+What someone who copies these rules has to act on, newest first. Versions that only touched the docs, the build or the internals are not listed.
 
 ## 1.2.0
 
