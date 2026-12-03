@@ -14,4 +14,4 @@ permissions:
 
 jobs:
   release:
-    uses: JorgeCostaMacia/github-workflows/.github/workflows/github-release.yml@v1
+    uses: JorgeCostaMacia/github-workflows/.github/workflows/github-release.yml@v3
