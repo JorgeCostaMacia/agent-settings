@@ -38,7 +38,7 @@ The rules of your own user settings (`~/.claude/settings.json`) are your decisio
 assets/                    the icon and the social preview
 ```
 
-Every change is a pull request to `develop`, as the `git-workflow` skill of agent-harness says. A change that weakens a rule is the person's decision ([AGENTS.md](AGENTS.md)).
+Every change is a pull request to `main`, as the `git-workflow` skill of agent-harness says. A change that weakens a rule is the person's decision ([AGENTS.md](AGENTS.md)).
 
 ## License
 

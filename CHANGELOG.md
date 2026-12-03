@@ -1,6 +1,6 @@
 # Changelog
 
-What someone who copies these rules has to act on, newest first. Versions that only touched the docs, the build or the internals are not listed.
+Every released version, newest first. Each entry starts with what someone who copies these rules has to do, when there is something, then lists every change. Up to 1.2.2, an entry listed only what to act on, and versions with nothing to act on were not listed.
 
 ## 1.2.0
 
