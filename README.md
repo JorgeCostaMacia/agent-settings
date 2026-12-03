@@ -12,14 +12,16 @@ The rules are one layer. [agent-guards](https://github.com/JorgeCostaMacia/agent
 
 | Block | What it does |
 | --- | --- |
-| `deny` | The agent never reads a secret file: `.env` files, keys and certificates, `appsettings*.json`, `launchSettings.json`, `secrets.json`, `nuget.config`, `.pgpass`, `.dev.vars`, `.htpasswd`, `*.tfstate`, `*.user`, `~/.npmrc`, `~/.claude/.credentials.json`, cloud credentials, dumps and backups. The rules for `.env`, `appsettings*`, `secrets.json` and `.pgpass` also cover reading them from Bash and PowerShell (`cat`, `type`, `Get-Content`, `gc`); agent-guards covers the other files. The agent never deletes a repository (`gh repo delete`): one click on a prompt is too easy for a loss that has no undo. It never merges a pull request with `--delete-branch` (`-d`): the head of a release pull request is `develop`. |
-| `ask` | The person approves each call that discards work, deletes recursively, changes git configuration outside the repository, switches the `gh` account, pushes, or changes what other people see on GitHub: pull requests, issues, releases, repository settings, secrets, workflows and labels. It also asks before a `gh api` call that writes (`-X`, `--method`, `-f`, `-F`, `--field`, `--raw-field`, `--input`); a `gh api` read runs without a prompt. |
+| `deny` | The agent never reads a secret file: `.env` and `.envrc` files, keys and certificates, `appsettings*.json`, `launchSettings.json`, `secrets.json` and the .NET user secrets, `nuget.config` and the user-level `NuGet.Config`, `.pgpass`, `.dev.vars`, `.htpasswd`, `*.tfstate`, `*.user`, `~/.npmrc`, the GitHub CLI's `hosts.yml`, `~/.claude/.credentials.json`, cloud credentials, dumps and backups. A project's own `.npmrc` stays readable: by rule it holds no token. The agent never prints a credential with `gh auth token` or `git credential fill`. Some shell rules also deny `.env`, `appsettings*`, `secrets.json`, `.pgpass` and `hosts.yml`: `cat` in Bash, and `Get-Content`, `gc`, `cat` and `type` in PowerShell. These shell rules are best effort: `head`, `tail`, `grep`, `sed`, `less` and other commands read the same files without a match. The agent-guards plugin is what blocks those reads. The agent never deletes a repository (`gh repo delete`): one click on a prompt is too easy for a loss that has no undo. It never merges a pull request with `--delete-branch` (`-d`, also in a group such as `-sd`): the head of a release pull request is `develop`. The group rule also denies other options with a `d`, such as `--admin`. |
+| `ask` | The person approves each call that discards work, deletes recursively, changes git configuration outside the repository (`--global`, `--system`, `--file`), switches the `gh` account, pushes, or changes what other people see on GitHub: pull requests, issues, releases, repository settings, secrets, workflows and labels. A recursive delete is `rm` with `-r`, `-R` or `--recursive` in any position or group, or `Remove-Item` and its aliases with `-r` or `-Recurse`. It also asks before a `gh api` call with a write flag: `-X`, `--method`, `-f`, `-F`, `--field`, `--raw-field` or `--input`, also joined to its value (`-XDELETE`, `--method=DELETE`). A REST read without these flags runs without a prompt. A GraphQL read needs `-f` (`-f query=…`), so it asks too. |
 | `disableBypassPermissionsMode` | Turns off the mode that skips every prompt. |
 
 ### How the rules behave
 
 - An `ask` rule shows its prompt even in `auto` and `bypassPermissions` mode. In `dontAsk` mode, it blocks the call.
 - A rule matches the command as it is written, also inside `&&` or `;`. It does not match the same command inside `bash -c "…"`, and it cannot tell a GraphQL mutation from a query or catch an upload with `curl`. agent-guards covers those.
+- Some calls that change GitHub run without a prompt on purpose. `gh pr create` and `gh issue create` are steps of the workflow, and the person reviews the pull request before it is merged. agent-guards asks before `gh issue create` in another repository (`-R`).
+- These calls also change GitHub, but no rule covers them, so they run without a prompt: `gh pr ready`, `reopen`, `revert`, `lock`, `unlock` and `update-branch`; `gh issue reopen`, `develop`, `pin`, `unpin` and `unlock`; `gh run rerun`, `cancel` and `delete`; `gh cache delete`; `gh repo fork`, `sync` and `unarchive`; `gh release delete-asset`; `gh label clone`; and `gh project`.
 
 ## Install
 
@@ -36,7 +38,7 @@ The rules of your own user settings (`~/.claude/settings.json`) are your decisio
 assets/                    the icon and the social preview
 ```
 
-Every change is a pull request to `develop`, as the `git-workflow` skill of agent-harness says. A change that weakens a rule is the person's decision ([AGENTS.md](AGENTS.md)).
+Every change is a pull request to `main`, as the `git-workflow` skill of agent-harness says. A change that weakens a rule is the person's decision ([AGENTS.md](AGENTS.md)).
 
 ## License
 

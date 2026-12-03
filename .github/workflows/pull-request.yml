@@ -1,12 +1,11 @@
-# Pull request: the checks of every pull request to develop and main.
-# git-workflow: the shared checks of github-workflows. The title is a Conventional Commit, and a pull request to main
-# comes only from develop or a hotfix.
+# Pull request: the checks of every pull request to main and to a release/<major>.x branch.
+# git-workflow: the shared check of github-workflows. It checks only that the title is a Conventional Commit.
 # Settings: the settings file is valid JSON. It is this repository's own check.
 name: Pull request
 
 on:
   pull_request:
-    branches: [develop, main]
+    branches: [main, 'release/*.x']
     types: [opened, edited, reopened, synchronize]
 
 permissions:
@@ -18,7 +17,7 @@ concurrency:
 
 jobs:
   git-workflow:
-    uses: JorgeCostaMacia/github-workflows/.github/workflows/github-pull-request.yml@v1
+    uses: JorgeCostaMacia/github-workflows/.github/workflows/github-pull-request.yml@v3
 
   settings:
     name: Settings

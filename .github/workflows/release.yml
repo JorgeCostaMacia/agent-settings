@@ -1,17 +1,21 @@
-# Release: when a vX.Y.Z tag is pushed after a release, create the matching GitHub Release
-# through the shared github-release, its notes the tag's section of CHANGELOG.md, or GitHub's generated notes when the
-# version has no section. Nothing is attached: other
-# repositories copy the settings file from the repository itself.
+# Release: on each push to main, release-please keeps the release pull request up to date: the CHANGELOG.md entry and
+# the version in .release-please-manifest.json, from the Conventional Commits since the last release. When the owner
+# merges it, the run creates the tag vX.Y.Z and its GitHub Release. Nothing is published: other repositories copy the settings file from the repository itself.
+# release-please-config.json and .release-please-manifest.json are its configuration.
 name: Release
 
 on:
   push:
-    tags:
-      - 'v*.*.*'
+    branches: [main, 'release/*.x']
 
 permissions:
-  contents: write # required to create the GitHub Release
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: release-${{ github.ref }}
 
 jobs:
-  release:
-    uses: JorgeCostaMacia/github-workflows/.github/workflows/github-release.yml@v1
+  release-please:
+    uses: JorgeCostaMacia/github-workflows/.github/workflows/github-release-please.yml@v3
