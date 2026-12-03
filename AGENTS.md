@@ -18,5 +18,4 @@ They are in [agent-harness](https://github.com/JorgeCostaMacia/agent-harness).
 
 - `git-workflow`: branches, pull requests, releases and tags.
 - `git-commit` and `create-pull-request`: commit messages and pull request bodies.
-- `changelog`: when a version needs a `CHANGELOG.md` entry.
 - `simplified-technical-english` and `markdown`: every text.
