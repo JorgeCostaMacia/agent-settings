@@ -1,11 +1,11 @@
-# Pull request: the checks of every pull request to develop and main.
+# Pull request: the checks of every pull request to main and to a release/<major>.x branch.
 # git-workflow: the shared check of github-workflows. It checks only that the title is a Conventional Commit.
 # Settings: the settings file is valid JSON. It is this repository's own check.
 name: Pull request
 
 on:
   pull_request:
-    branches: [develop, main]
+    branches: [main, 'release/*.x']
     types: [opened, edited, reopened, synchronize]
 
 permissions:
