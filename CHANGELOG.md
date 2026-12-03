@@ -2,6 +2,13 @@
 
 Every released version, newest first. Each entry starts with what someone who copies these rules has to do, when there is something, then lists every change that reaches them. Changes to the docs, CI, tests or build alone are not listed. Up to 1.2.2, an entry listed only what to act on, and versions with nothing to act on were not listed.
 
+## [1.2.4](https://github.com/JorgeCostaMacia/agent-settings/compare/v1.2.3...v1.2.4) (2026-12-03)
+
+
+### Fixed
+
+* **settings:** ask before more pushes and account changes, and deny two more secret files ([#21](https://github.com/JorgeCostaMacia/agent-settings/issues/21)) ([e51295d](https://github.com/JorgeCostaMacia/agent-settings/commit/e51295d3edf3e6e5ba98f1b36e7744feb65223b2))
+
 ## [1.2.3](https://github.com/JorgeCostaMacia/agent-settings/compare/v1.2.2...v1.2.3) (2026-12-03)
 
 
