@@ -1,6 +1,6 @@
 # Changelog
 
-Every released version, newest first. Each entry starts with what someone who copies these rules has to do, when there is something, then lists every change. Up to 1.2.2, an entry listed only what to act on, and versions with nothing to act on were not listed.
+Every released version, newest first. Each entry starts with what someone who copies these rules has to do, when there is something, then lists every change that reaches them. Changes to the docs, CI, tests or build alone are not listed. Up to 1.2.2, an entry listed only what to act on, and versions with nothing to act on were not listed.
 
 ## [1.2.3](https://github.com/JorgeCostaMacia/agent-settings/compare/v1.2.2...v1.2.3) (2026-12-03)
 
