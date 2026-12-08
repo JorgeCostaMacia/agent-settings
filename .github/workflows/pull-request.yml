@@ -1,6 +1,10 @@
-# Pull request: the checks of every pull request to main and to a release/<major>.x branch.
-# git-workflow: the shared check of github-workflows. It checks only that the title is a Conventional Commit.
-# Settings: the settings file is valid JSON. It is this repository's own check.
+# Pull request: the checks of the title and the description of every pull request to main or to a release/<major>.x
+# branch, from the shared workflows of github-workflows.
+# git-workflow: the title is a Conventional Commit, because the squash turns it into the commit on main, and a breaking
+# change is marked both in the title and in the description.
+# It runs again when the title or the description changes (edited). The code checks are in Pull request code, so an
+# edit builds nothing. No concurrency: the check takes seconds, and a cancelled run of a required check blocks the
+# merge even when a newer run passed.
 name: Pull request
 
 on:
@@ -11,21 +15,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: pull-request-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
-
 jobs:
   git-workflow:
-    uses: JorgeCostaMacia/github-workflows/.github/workflows/github-pull-request.yml@v3
-
-  settings:
-    name: Settings
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Check that the settings file is valid JSON
-        run: jq empty .claude/settings.json
+    uses: JorgeCostaMacia/github-workflows/.github/workflows/github-pull-request.yml@v4

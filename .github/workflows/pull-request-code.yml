@@ -1,0 +1,28 @@
+# Pull request code: the checks of the code of every pull request to main or to a release/<major>.x branch. It runs
+# only when the code changes: an edit of the title or the description does not run it.
+# Settings: the settings file is valid JSON. It is this repository's own check.
+name: Pull request code
+
+on:
+  pull_request:
+    branches: [main, 'release/*.x']
+    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pull-request-code-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  settings:
+    name: Settings
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check that the settings file is valid JSON
+        run: jq empty .claude/settings.json
