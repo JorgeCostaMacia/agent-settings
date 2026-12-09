@@ -1,6 +1,6 @@
 # Changelog
 
-Every released version, newest first. Each entry starts with what someone who copies these rules has to do, when there is something, then lists every change that reaches them. Changes to the docs, CI, tests or build alone are not listed. Up to 1.2.2, an entry listed only what to act on, and versions with nothing to act on were not listed.
+Every released version, newest first. Each entry lists every change that reaches someone who copies these rules; to take the changes, copy the file again. Changes to the docs, CI, tests or build alone are not listed. Up to 1.2.2, an entry listed only what to act on, and versions with nothing to act on were not listed.
 
 ## [1.2.4](https://github.com/JorgeCostaMacia/agent-settings/compare/v1.2.3...v1.2.4) (2026-12-03)
 
@@ -15,13 +15,6 @@ Every released version, newest first. Each entry starts with what someone who co
 ### Fixed
 
 * **settings:** catch more forms of recursive deletes, gh api writes and secret reads ([#16](https://github.com/JorgeCostaMacia/agent-settings/issues/16)) ([536b771](https://github.com/JorgeCostaMacia/agent-settings/commit/536b771f005d902e5fd519966b16a19983861c07))
-
-
-### Maintenance
-
-* bring develop into main before it goes ([f426256](https://github.com/JorgeCostaMacia/agent-settings/commit/f426256ca4d4212ceadbd7ffd9af91235f18e083))
-* pin github-workflows to v3 ([e4e18b0](https://github.com/JorgeCostaMacia/agent-settings/commit/e4e18b03b5604a5925e60bac2532d2eaf139c8d7))
-* release with release-please from main, and leave develop ([#17](https://github.com/JorgeCostaMacia/agent-settings/issues/17)) ([4e2120b](https://github.com/JorgeCostaMacia/agent-settings/commit/4e2120b00dc7733f7afb48a02846d9a1092ebc76))
 
 ## 1.2.0
 
