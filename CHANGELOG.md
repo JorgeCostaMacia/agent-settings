@@ -2,6 +2,13 @@
 
 Every released version, newest first. Each entry lists every change that reaches someone who copies these rules; to take the changes, copy the file again. Changes to the docs, CI, tests or build alone are not listed. Up to 1.2.2, an entry listed only what to act on, and versions with nothing to act on were not listed.
 
+## [1.2.5](https://github.com/JorgeCostaMacia/agent-settings/compare/v1.2.4...v1.2.5) (2026-12-09)
+
+
+### Fixed
+
+* **settings:** deny the Windows paths of two credential files and two more token commands, and ask before more discards ([5e8dfee](https://github.com/JorgeCostaMacia/agent-settings/commit/5e8dfee83fd74b918ead521b183e7f2a52410409))
+
 ## [1.2.4](https://github.com/JorgeCostaMacia/agent-settings/compare/v1.2.3...v1.2.4) (2026-12-03)
 
 
